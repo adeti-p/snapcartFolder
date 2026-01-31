@@ -152,7 +152,7 @@ formData.append("image",backendImage)
 
                             <div className='mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2'>
                                 <p className='text-green-700 font-bold text-lg'>
-                                    Rs.{g.price}/ <span className='text-gray-500 text-sm font-medium ml-1'>{g.unit}</span>
+                                    ₹{g.price}/ <span className='text-gray-500 text-sm font-medium ml-1'>{g.unit}</span>
                                 </p>
                                 <button className='bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 hover:bg-green-700 transition-all' onClick={() => setEditing(g)}>
                                     <Pencil size={15} /> Edit

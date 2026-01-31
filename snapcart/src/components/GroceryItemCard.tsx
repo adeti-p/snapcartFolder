@@ -38,7 +38,7 @@ function GroceryItemCard({item}:{item:IGrocery}) {
 <h3>{item.name}</h3>
 <div className='flex items-center justify-between mt-2'>
     <span className='text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded-full'>{item.unit}</span>
-    <span className='text-green-700 font-bold text-lg'>Rs.{item.price}</span>
+    <span className='text-green-700 font-bold text-lg'>₹{item.price}</span>
 </div>
 {!cartItem ?<motion.button className='mt-4 flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white rounded-full py-2 text-sm font-medium transition-all' 
 whileTap={{scale:0.96}}

@@ -268,15 +268,15 @@ const handleOnlinePayment=async ()=>{
                     <div className='border-t pt-4 text-gray-700 space-y-2 text-sm sm:text-base'>
                         <div className='flex justify-between'>
                             <span className='font-semibold'>Subtotal</span>
-                            <span className='font-semibold text-green-600'>Rs.{subTotal}</span>
+                            <span className='font-semibold text-green-600'>₹{subTotal}</span>
                         </div>
                         <div className='flex justify-between'>
                             <span className='font-semibold'>Delivery Fee</span>
-                            <span className='font-semibold text-green-600'>Rs.{deliveryFee}</span>
+                            <span className='font-semibold text-green-600'>₹{deliveryFee}</span>
                         </div>
                       <div className='flex justify-between font-bold text-lg border-t pt-3'>
                             <span>Final Total</span>
-                            <span className='font-semibold text-green-600'>Rs.{finalTotal}</span>
+                            <span className='font-semibold text-green-600'>₹{finalTotal}</span>
                         </div>
                     </div>
                     <motion.button whileTap={{scale:0.93}} className='w-full mt-6 bg-green-600 text-white py-3 rounded-full hover:bg-green-700 transition-all font-semibold'

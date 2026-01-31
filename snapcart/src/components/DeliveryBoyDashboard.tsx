@@ -172,7 +172,7 @@ if(!activeOrder && assignments.length===0){
                 <YAxis />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="earnings" name="Earnings (Rs.)" />
+                <Bar dataKey="earnings" name="Earnings (₹)" />
                 <Bar dataKey="deliveries" name="Deliveries" />
 
                     </BarChart>

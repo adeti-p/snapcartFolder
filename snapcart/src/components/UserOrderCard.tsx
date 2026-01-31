@@ -166,7 +166,7 @@ return ()=>socket.off("order-status-update")
                                         <p className='text-xs text-gray-500'>{item.quantity} x {item.unit}</p>
                                      </div>
                                </div>
-                               <p className='text-sm font-semibold text-gray-800'>Rs.{Number(item.price)*item.quantity}</p>
+                               <p className='text-sm font-semibold text-gray-800'>₹{Number(item.price)*item.quantity}</p>
                                
                             </div>
                            ))}
@@ -182,7 +182,7 @@ return ()=>socket.off("order-status-update")
                         <span>Delivery: <span className='text-green-700 font-semibold'>{status}</span></span>
                     </div>
                     <div>
-                        Total: <span className='text-green-700 font-bold'>Rs.{order.totalAmount}</span>
+                        Total: <span className='text-green-700 font-bold'>₹{order.totalAmount}</span>
                     </div>
                  </div>
 
