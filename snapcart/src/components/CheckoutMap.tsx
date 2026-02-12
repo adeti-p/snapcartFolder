@@ -23,7 +23,7 @@ function CheckOutMap({position,setPosition}:props) {
                 icon={markerIcon}
                 position={position as LatLngExpression}
                 draggable={true}
-                eventHandlers={{
+                eventHandle={{
                     dragend: (e: L.LeafletEvent) => {
                         const marker = e.target as L.Marker
                         const { lat, lng } = marker.getLatLng()
@@ -34,7 +34,7 @@ function CheckOutMap({position,setPosition}:props) {
         }
   return (
     <MapContainer center={position as LatLngExpression} zoom={13} scrollWheelZoom={true} className="w-full h-full">
-                                <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                                <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributo'
                                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                                 />
                                 <DraggableMarker />

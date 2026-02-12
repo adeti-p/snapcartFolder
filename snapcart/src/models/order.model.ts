@@ -1,7 +1,5 @@
 import mongoose from "mongoose";
 
-
-
 export interface IOrder {
     _id?: mongoose.Types.ObjectId
     user: mongoose.Types.ObjectId
@@ -19,6 +17,12 @@ export interface IOrder {
     isPaid: boolean
     totalAmount: number,
     paymentMethod: "cod" | "online"
+    
+    // eSewa Payment Tracking Fields - ADDED
+    transactionUuid?: string
+    transactionCode?: string
+    paidAt?: Date
+    
     address: {
         fullName: string,
         mobile: string,
@@ -34,9 +38,9 @@ export interface IOrder {
     status: "pending" | "out of delivery" | "delivered",
     createdAt?: Date
     updatedAt?: Date
-    deliveryOtp:string | null
-    deliveryOtpVerification:Boolean
-    deliveredAt:Date
+    deliveryOtp: string | null
+    deliveryOtpVerification: Boolean
+    deliveredAt: Date
 }
 
 const orderSchema = new mongoose.Schema<IOrder>({
@@ -69,6 +73,21 @@ const orderSchema = new mongoose.Schema<IOrder>({
         default: false
     },
     totalAmount: Number,
+    
+    // eSewa Payment Tracking Fields - ADDED
+    transactionUuid: {
+        type: String,
+        sparse: true,
+        index: true
+    },
+    transactionCode: {
+        type: String,
+        sparse: true
+    },
+    paidAt: {
+        type: Date
+    },
+    
     address: {
         fullName: String,
         mobile: String,
@@ -82,9 +101,8 @@ const orderSchema = new mongoose.Schema<IOrder>({
     assignment: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "DeliveryAssignment",
-        default:null
+        default: null
     },
-
     assignedDeliveryBoy: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
@@ -94,19 +112,18 @@ const orderSchema = new mongoose.Schema<IOrder>({
         enum: ["pending", "out of delivery", "delivered"],
         default: "pending"
     },
-    deliveryOtp:{
-        type:String,
-        default:null
+    deliveryOtp: {
+        type: String,
+        default: null
     },
-    deliveryOtpVerification:{
-        type:Boolean,
-        default:false
+    deliveryOtpVerification: {
+        type: Boolean,
+        default: false
     },
-    deliveredAt:{
-        type:Date
+    deliveredAt: {
+        type: Date
     }
 }, { timestamps: true })
-
 
 const Order = mongoose.models.Order || mongoose.model("Order", orderSchema)
 export default Order

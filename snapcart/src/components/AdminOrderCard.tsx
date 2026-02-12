@@ -116,16 +116,14 @@ function AdminOrderCard({ order }: { order: IOrder }) {
                         <span>{order.paymentMethod === "cod" ? "Cash On Delivery" : "Online Payment"}</span>
                     </p>
               
-              {order.assignedDeliveryBoy && <div className='mt-4 bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between'>
+              {order.assignedDeliveryBoy && <div className='mt-4 bg-blue-50 border border-blue-200 rounded-xl p-4'>
                 <div className='flex items-center gap-3 text-sm text-gray-700'>
                   <UserCheck className="text-blue-600" size={18}/>
                   <div className='font-semibold text-gray-800'>
-                    <p className=''>Assigned to : <span>{order.assignedDeliveryBoy.name}</span></p>
+                    <p className=''>Assigned to: <span>{order.assignedDeliveryBoy.name}</span></p>
                     <p className='text-xs text-gray-600'>📞 +91 {order.assignedDeliveryBoy.mobile}</p>
                   </div>
                 </div>
-
-                <a href={`tel:${order.assignedDeliveryBoy.mobile}`} className='bg-blue-600 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-blue-700 transition'>Call</a>
                 </div>}
 
 
@@ -188,7 +186,7 @@ function AdminOrderCard({ order }: { order: IOrder }) {
                                         <p className='text-xs text-gray-500'>{item.quantity} x {item.unit}</p>
                                     </div>
                                 </div>
-                                <p className='text-sm font-semibold text-gray-800'>₹{Number(item.price) * item.quantity}</p>
+                                <p className='text-sm font-semibold text-gray-800'>Rs.{Number(item.price) * item.quantity}</p>
 
                             </div>
                         ))}
@@ -203,7 +201,7 @@ function AdminOrderCard({ order }: { order: IOrder }) {
                     <span>Delivery: <span className='text-green-700 font-semibold'>{status}</span></span>
                 </div>
                 <div>
-                    Total: <span className='text-green-700 font-bold'>₹{order.totalAmount}</span>
+                    Total: <span className='text-green-700 font-bold'>Rs.{order.totalAmount}</span>
                 </div>
             </div>
         </motion.div>
