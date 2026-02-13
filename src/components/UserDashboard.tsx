@@ -9,9 +9,12 @@ import { IGrocery } from '@/models/grocery.model'
 
 interface UserDashboardProps {
   groceryList: IGrocery[]
+  // FIX: searchQuery was defined in props but never passed from page.tsx
+  // Now page.tsx passes it down correctly
+  searchQuery?: string
 }
 
-function UserDashboard({ groceryList }: UserDashboardProps) {
+function UserDashboard({ groceryList, searchQuery }: UserDashboardProps) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [filteredGroceries, setFilteredGroceries] = useState<IGrocery[]>(groceryList);
   const [loading, setLoading] = useState(false);
@@ -50,7 +53,7 @@ function UserDashboard({ groceryList }: UserDashboardProps) {
       <HeroSection />
 
       {/* Category Slider - Now clickable! */}
-      <CategorySlider 
+      <CategorySlider
         onCategorySelect={handleCategorySelect}
         selectedCategory={selectedCategory}
       />
@@ -106,7 +109,8 @@ function UserDashboard({ groceryList }: UserDashboardProps) {
       </div>
 
       {/* Recommended Products */}
-      {!selectedCategory && <RecommendedProducts limit={6} />}
+      {/* FIX: searchQuery is now properly received and forwarded here */}
+      {!selectedCategory && <RecommendedProducts searchQuery={searchQuery} limit={6} />}
     </>
   )
 }

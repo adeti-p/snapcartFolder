@@ -5,20 +5,21 @@ import GroceryItemCard from './GroceryItemCard'
 import { Sparkles } from 'lucide-react'
 
 interface IGrocery {
-    _id: string,
-    name: string,
-    category: string,
-    price: string,
-    unit: string,
-    image: string,
+  _id: string,
+  name: string,
+  category: string,
+  price: string,
+  unit: string,
+  image: string,
 }
 
 interface RecommendedProductsProps {
   currentProductId?: string;
+  searchQuery?: string;   // FIX: this prop was missing entirely
   limit?: number;
 }
 
-function RecommendedProducts({ currentProductId, limit = 6 }: RecommendedProductsProps) {
+function RecommendedProducts({ currentProductId, searchQuery, limit = 6 }: RecommendedProductsProps) {
   const [recommendations, setRecommendations] = useState<IGrocery[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -26,10 +27,18 @@ function RecommendedProducts({ currentProductId, limit = 6 }: RecommendedProduct
     const fetchRecommendations = async () => {
       try {
         setLoading(true);
-        const url = currentProductId
-          ? `/api/get-recommendations?productId=${currentProductId}&limit=${limit}`
-          : `/api/get-recommendations?limit=${limit}`;
-        
+
+        // FIX: build URL correctly based on what we have
+        let url = `/api/get-recommendations?limit=${limit}`;
+
+        if (currentProductId) {
+          url += `&productId=${currentProductId}`;
+        } else if (searchQuery) {
+          url += `&query=${encodeURIComponent(searchQuery)}`;
+        }
+
+        console.log('Fetching recommendations from:', url); // debug - remove later
+
         const response = await fetch(url);
         const data = await response.json();
         setRecommendations(data);
@@ -41,7 +50,7 @@ function RecommendedProducts({ currentProductId, limit = 6 }: RecommendedProduct
     };
 
     fetchRecommendations();
-  }, [currentProductId, limit]);
+  }, [currentProductId, searchQuery, limit]); // FIX: searchQuery added to dependency array
 
   if (loading) {
     return (

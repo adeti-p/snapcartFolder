@@ -15,10 +15,11 @@ interface IGrocery {
 
 interface RecommendedProductsProps {
   currentProductId?: string;
+  searchQuery?: string;
   limit?: number;
 }
 
-function RecommendedProducts({ currentProductId, limit = 6 }: RecommendedProductsProps) {
+function RecommendedProducts({ currentProductId, searchQuery, limit = 6 }: RecommendedProductsProps) {
   const [recommendations, setRecommendations] = useState<IGrocery[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -26,9 +27,14 @@ function RecommendedProducts({ currentProductId, limit = 6 }: RecommendedProduct
     const fetchRecommendations = async () => {
       try {
         setLoading(true);
-        const url = currentProductId
-          ? `/api/get-recommendations?productId=${currentProductId}&limit=${limit}`
-          : `/api/get-recommendations?limit=${limit}`;
+        
+        let url = `/api/get-recommendations?limit=${limit}`;
+        
+        if (currentProductId) {
+          url += `&productId=${currentProductId}`;
+        } else if (searchQuery) {
+          url += `&query=${encodeURIComponent(searchQuery)}`;
+        }
         
         const response = await fetch(url);
         const data = await response.json();
@@ -41,7 +47,7 @@ function RecommendedProducts({ currentProductId, limit = 6 }: RecommendedProduct
     };
 
     fetchRecommendations();
-  }, [currentProductId, limit]);
+  }, [currentProductId, searchQuery, limit]);
 
   if (loading) {
     return (

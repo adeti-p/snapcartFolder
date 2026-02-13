@@ -9,9 +9,10 @@ import { IGrocery } from '@/models/grocery.model'
 
 interface UserDashboardProps {
   groceryList: IGrocery[]
+  searchQuery?: string
 }
 
-function UserDashboard({ groceryList }: UserDashboardProps) {
+function UserDashboard({ groceryList, searchQuery }: UserDashboardProps) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [filteredGroceries, setFilteredGroceries] = useState<IGrocery[]>(groceryList);
   const [loading, setLoading] = useState(false);
@@ -106,7 +107,7 @@ function UserDashboard({ groceryList }: UserDashboardProps) {
       </div>
 
       {/* Recommended Products */}
-      {!selectedCategory && <RecommendedProducts limit={6} />}
+      {!selectedCategory && <RecommendedProducts searchQuery={searchQuery} limit={6} />}
     </>
   )
 }
